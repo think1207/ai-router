@@ -445,14 +445,14 @@ class TestUsabilityAndResume(unittest.TestCase):
         self.assertEqual(len(dispatched), 1)
         self.assertEqual(dispatched[0]["tool"], "agy")
         self.assertIn("クレジットが切れた", dispatched[0]["prompt_text"])
-        self.assertIn("_acp-session --tool agy --model gemini-3.8-flash-medium", dispatched[0]["shell_cmd"])
+        self.assertIn("_acp-session --tool agy --model gemini-4-hydrogen-medium", dispatched[0]["shell_cmd"])
         self.assertIn("--effort medium", dispatched[0]["shell_cmd"])
 
     def test_resume_auto_escalates_blocked_session_in_one_command(self) -> None:
         meta = sessions.build_session_meta(
             session_id="s_blk",
             tool="agy",
-            model="gemini-3.8-flash-medium",
+            model="gemini-4-hydrogen-medium",
             workdir=self.repo,
             difficulty="medium",
             effort="medium",
@@ -495,5 +495,5 @@ class TestUsabilityAndResume(unittest.TestCase):
 
         self.assertEqual(len(calls), 2)
         self.assertEqual(calls[0], ("claude", "opus"))  # escalated automatically
-        self.assertEqual(calls[1], ("agy", "gemini-3.8-flash-medium"))  # resumed implementer
+        self.assertEqual(calls[1], ("agy", "gemini-4-hydrogen-medium"))  # resumed implementer
         self.assertIn("Implemented with SQLite!", out.getvalue())

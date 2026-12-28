@@ -78,14 +78,14 @@ description = "複雑なロジック実装、精密なコード修正、デバ�
 
 [[candidates]]
 tool = "copilot"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 difficulty = "medium"
 effort = "medium"
 description = "中規模な実装、コード修正、GitHub 連携開発"
 
 [[candidates]]
 tool = "codex"
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 difficulty = "high"
 effort = "high"
 description = "高難度の設計・実装・自律的なデバッグ"
@@ -105,9 +105,9 @@ remove_candidates = [
 allowed_models = [
     "claude:sonnet",
     "claude:opus",
-    "agy:gemini-3.8-flash-medium",
+    "agy:gemini-4-hydrogen-medium",
     "agy:gemini-4-neon-high",
-    "copilot:gpt-5.6-sol",
+    "copilot:gpt-6.2-sol",
 ]
 
 
@@ -118,17 +118,17 @@ allowed_models = [
 # "tool:model" 文字列配列 または ["tool", "model"] 配列のどちらも記述可能
 [presets]
 fast = [
-    "agy:gemini-3.8-flash-medium",
-    "copilot:gpt-5.6-sol",
+    "agy:gemini-4-hydrogen-medium",
+    "copilot:gpt-6.2-sol",
 ]
 balanced = [
-    ["agy", "gemini-3.8-flash-medium"],
+    ["agy", "gemini-4-hydrogen-medium"],
     ["claude", "sonnet"],
 ]
 my_team = [
     "claude:opus",
     "agy:gemini-4-neon-high",
-    "copilot:gpt-5.6-sol",
+    "copilot:gpt-6.2-sol",
 ]
 # "all" を明示しない場合、有効な全候補から自動生成される
 
@@ -200,7 +200,7 @@ acp_mode = "auto"         # `agy` ACP の既定モード
 allowed_models = [
     "claude:sonnet",
     "claude:opus",
-    "copilot:gpt-5.6-sol",
+    "copilot:gpt-6.2-sol",
 ]
 
 [runtime]

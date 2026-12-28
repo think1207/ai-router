@@ -72,7 +72,7 @@ ai-route --effort xhigh -w "並行処理のデッドロック原因を調査し�
 
 # ルーターをスキップしてツール・モデル・effort を完全指定
 ai-route --tool claude --model opus --effort max -w "アーキテクチャ刷新"
-ai-route --tool copilot --model gpt-5.6-sol --effort high "PR レビュー指摘を反映"
+ai-route --tool copilot --model gpt-6.2-sol --effort high "PR レビュー指摘を反映"
 ```
 
 ### Two-stage 実行 (`-p` / `--plan` / `--two-stage`)
@@ -88,7 +88,7 @@ ai-route -p --plan-preset cheap --auto "CSV エクスポート機能を追加"
 
 # planner / implementer を個別指定（implementer にツール名だけ渡すと計画難易度に応じたモデルを自動選定）
 ai-route -p --planner claude:opus --implementer agy -w "モジュール分割"
-ai-route -p --planner agy:gemini-4-neon-high --implementer copilot:gpt-5.6-sol "リファクタリング"
+ai-route -p --planner agy:gemini-4-neon-high --implementer copilot:gpt-6.2-sol "リファクタリング"
 ```
 
 ---
@@ -211,7 +211,7 @@ ai-route review --staged --preset strong --roles --synthesize
 ai-route review --base main --focus "競合状態とメモリリーク" --synthesize -o review.md
 
 # 対話モードで tmux のタイルペインに並べて実行
-ai-route review -f src/api.py --models "claude:sonnet,copilot:gpt-5.6-sol" --mode interactive
+ai-route review -f src/api.py --models "claude:sonnet,copilot:gpt-6.2-sol" --mode interactive
 
 # 統合レビュー結果をそのまま修正計画として実装担当を起動（--synthesize を暗黙有効化）
 ai-route review --then-implement
@@ -227,7 +227,7 @@ ai-route review --then-implement=claude:sonnet --impl-mode headless --wait
 ```bash
 # 1. 複数モデルを並列起動（tmux 内必須）
 ai-route multi --preset strong -f src/scheduler.py "タスクスケジューラのスループット改善"
-ai-route multi --models "claude:opus,agy:gemini-4-neon-high,codex:gpt-6.1-sol" "難解なバグ修正"
+ai-route multi --models "claude:opus,agy:gemini-4-neon-high,codex:gpt-6.2-sol" "難解なバグ修正"
 
 # 2. 各 worktree のコミット数・差分・テスト結果を一覧比較
 ai-route compare --test-cmd "pytest -q"

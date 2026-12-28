@@ -301,7 +301,7 @@ class TestReviewFailureIsolation(unittest.TestCase):
         target.write_text("print('x')\n", encoding="utf-8")
         out_path = tmp / "report.md"
         argv = [
-            "review", "-f", str(target), "--models", "claude:sonnet,agy:gemini-3.8-flash-medium",
+            "review", "-f", str(target), "--models", "claude:sonnet,agy:gemini-4-hydrogen-medium",
             "-o", str(out_path), "--timeout", "9", *extra,
         ]
         args = cli.build_parser().parse_args(argv)
@@ -333,7 +333,7 @@ class TestReviewFailureIsolation(unittest.TestCase):
                 [],
                 {
                     "sonnet": (0, "LGTM from sonnet", 10),
-                    "gemini-3.8-flash-medium": RuntimeError("boom"),
+                    "gemini-4-hydrogen-medium": RuntimeError("boom"),
                 },
             )
             self.assertIsNone(raised)
@@ -341,9 +341,9 @@ class TestReviewFailureIsolation(unittest.TestCase):
             self.assertIn("LGTM from sonnet", text)
             self.assertIn("FAILED (rc=1)", text)
             self.assertIn("RuntimeError: boom", text)
-            self.assertIn("[FAILED: rc=1] agy:gemini-3.8-flash-medium", out)
+            self.assertIn("[FAILED: rc=1] agy:gemini-4-hydrogen-medium", out)
             events = storage.load_jsonl(Path(tmp) / "h.jsonl")
-            self.assertEqual(events[-1]["failed_models"], ["agy:gemini-3.8-flash-medium"])
+            self.assertEqual(events[-1]["failed_models"], ["agy:gemini-4-hydrogen-medium"])
 
     def test_timeout_and_missing_command_are_labelled(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -352,7 +352,7 @@ class TestReviewFailureIsolation(unittest.TestCase):
                 [],
                 {
                     "sonnet": (dispatch.RC_TIMEOUT, "[error] Timed out", 9000),
-                    "gemini-3.8-flash-medium": (dispatch.RC_COMMAND_NOT_FOUND, "[error] no agy", 1),
+                    "gemini-4-hydrogen-medium": (dispatch.RC_COMMAND_NOT_FOUND, "[error] no agy", 1),
                 },
             )
             text = report.read_text(encoding="utf-8")
@@ -369,7 +369,7 @@ class TestReviewFailureIsolation(unittest.TestCase):
                 ["--synthesize", "--synthesizer", "claude:opus"],
                 {
                     "sonnet": (0, "review A", 10),
-                    "gemini-3.8-flash-medium": (0, "review B", 10),
+                    "gemini-4-hydrogen-medium": (0, "review B", 10),
                     "opus": (dispatch.RC_TIMEOUT, "[error] Timed out", 9000),
                 },
             )

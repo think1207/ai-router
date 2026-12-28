@@ -46,7 +46,7 @@ BUILTIN_TOOL_ADAPTERS: dict[str, ToolAdapter] = {
         binary="agy",
         uses_acp=True,
         acp_args=("acp", "--stdio"),
-        default_router_model="gemini-3.8-flash-medium",
+        default_router_model="gemini-4-hydrogen-medium",
     ),
     "claude": ToolAdapter(
         name="claude",
@@ -59,13 +59,13 @@ BUILTIN_TOOL_ADAPTERS: dict[str, ToolAdapter] = {
         binary="copilot",
         uses_acp=False,
         acp_args=("--acp",),
-        default_router_model="gpt-5.6-sol",
+        default_router_model="gpt-6.2-sol",
     ),
     "codex": ToolAdapter(
         name="codex",
         binary="codex",
         uses_acp=False,
-        default_router_model="gpt-6.1-sol",
+        default_router_model="gpt-6.2-sol",
     ),
 }
 

@@ -75,14 +75,14 @@ description = "Complex logic implementation, precise edits, debugging"
 
 [[candidates]]
 tool = "copilot"
-model = "gpt-5.6-sol"
+model = "gpt-6.2-sol"
 difficulty = "medium"
 effort = "medium"
 description = "Mid-sized implementation, code edits, GitHub workflows"
 
 [[candidates]]
 tool = "codex"
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 difficulty = "high"
 effort = "high"
 description = "High-complexity design, large implementations, autonomous debugging"
@@ -103,9 +103,9 @@ remove_candidates = [
 allowed_models = [
     "claude:sonnet",
     "claude:opus",
-    "agy:gemini-3.8-flash-medium",
+    "agy:gemini-4-hydrogen-medium",
     "agy:gemini-4-neon-high",
-    "copilot:gpt-5.6-sol",
+    "copilot:gpt-6.2-sol",
 ]
 
 
@@ -116,17 +116,17 @@ allowed_models = [
 # Accepts either "tool:model" strings or ["tool", "model"] pairs
 [presets]
 fast = [
-    "agy:gemini-3.8-flash-medium",
-    "copilot:gpt-5.6-sol",
+    "agy:gemini-4-hydrogen-medium",
+    "copilot:gpt-6.2-sol",
 ]
 balanced = [
-    ["agy", "gemini-3.8-flash-medium"],
+    ["agy", "gemini-4-hydrogen-medium"],
     ["claude", "sonnet"],
 ]
 my_team = [
     "claude:opus",
     "agy:gemini-4-neon-high",
-    "copilot:gpt-5.6-sol",
+    "copilot:gpt-6.2-sol",
 ]
 # The "all" preset is auto-generated from all active candidates unless defined explicitly
 
@@ -198,7 +198,7 @@ acp_mode = "auto"         # default ACP mode for `agy`
 allowed_models = [
     "claude:sonnet",
     "claude:opus",
-    "copilot:gpt-5.6-sol",
+    "copilot:gpt-6.2-sol",
 ]
 
 [runtime]
