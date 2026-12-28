@@ -171,7 +171,7 @@ ai-route review --synthesize
 ai-route review --staged --preset strong --roles --synthesize
 
 # Review specific files with explicit models in interactive tiled tmux panes
-ai-route review -f src/api.py --models "claude:sonnet,agy:gemini-3.8-flash-medium" --mode interactive
+ai-route review -f src/api.py --models "claude:sonnet,agy:gemini-4-hydrogen-medium" --mode interactive
 
 # Use the synthesized review as the plan and launch an implementer (implies --synthesize)
 ai-route review --then-implement                     # implementer chosen by planned difficulty
@@ -259,7 +259,7 @@ supported_tools = ["opencode", "agy", "claude", "copilot", "codex"]
 # Add new candidate models or override existing candidates by (tool, model) pair
 [[candidates]]
 tool = "claude"
-model = "claude-3-7-sonnet"
+model = "fable"
 difficulty = "high"
 description = "高難度タスク、複雑なリファクタリング、設計方針の検討"
 
@@ -281,18 +281,18 @@ remove_candidates = [
 allowed_models = [
     "claude:sonnet",
     "claude:opus",
-    "claude:claude-3-7-sonnet",
-    "agy:gemini-3.8-flash-medium",
+    "claude:fable",
+    "agy:gemini-4-hydrogen-medium",
     "agy:gemini-4-neon-high",
 ]
 
 # Add or override model combination presets for `review` and `multi`
 [presets]
 fast = [
-    ["agy", "gemini-3.8-flash-medium"],
+    ["agy", "gemini-4-hydrogen-medium"],
 ]
 my_team = [
-    ["claude", "claude-3-7-sonnet"],
+    ["claude", "fable"],
     ["agy", "gemini-4-neon-high"],
 ]
 
@@ -332,15 +332,17 @@ Configured in [`src/ai_router/config.py`](src/ai_router/config.py):
 | Difficulty | Tool | Model | Intended Use |
 | :--- | :--- | :--- | :--- |
 | `low` | `opencode` | `opencode-go/deepseek-v4.1-flash` | Minor fixes, boilerplate, single-file tests, doc updates |
-| `medium` | `agy` | `gemini-3.8-flash-medium` | Mid-sized implementation, multi-file exploration/refactoring |
+| `medium` | `agy` | `gemini-4-hydrogen-medium` | Mid-sized implementation, multi-file exploration/refactoring |
 | `medium` | `claude` | `sonnet` | Complex logic, precise edits, debugging |
+| `medium` | `copilot` | `gpt-6.2-sol` | Mid-sized implementation, code edits, GitHub-integrated development (GitHub Copilot CLI) |
 | `high` | `agy` | `gemini-4-neon-high` | High-complexity design, large cross-module refactoring |
 | `high` | `claude` | `opus` | Architecture design, deep bug analysis, broad breaking changes |
+| `high` | `codex` | `gpt-6.2-sol` | High-complexity design, large implementation, autonomous debugging (OpenAI Codex CLI) |
 
 ### Presets (`--preset`)
 
-- `fast`: `opencode:opencode-go/deepseek-v4.1-flash`, `agy:gemini-3.8-flash-medium`
-- `balanced` *(default)*: `agy:gemini-3.8-flash-medium`, `claude:sonnet`
+- `fast`: `opencode:opencode-go/deepseek-v4.1-flash`, `agy:gemini-4-hydrogen-medium`
+- `balanced` *(default)*: `agy:gemini-4-hydrogen-medium`, `claude:sonnet`
 - `strong`: `claude:opus`, `agy:gemini-4-neon-high`, `claude:sonnet`
 - `all`: All configured candidates
 
@@ -360,7 +362,7 @@ An invalid planner JSON falls back to a safe default plan (difficulty `medium`) 
 | :--- | :--- | :--- |
 | `claude` | `claude:opus` | `claude:sonnet` |
 | `cheap` | `claude:sonnet` | `opencode:opencode-go/deepseek-v4.1-flash` |
-| `gemini` | `agy:gemini-4-neon-high` | `agy:gemini-3.8-flash-medium` |
+| `gemini` | `agy:gemini-4-neon-high` | `agy:gemini-4-hydrogen-medium` |
 | *(none)* | `claude:opus` | chosen from the candidates by `implementer_difficulty` |
 
 Resolution order: CLI (`--planner` / `--implementer`) > `AI_ROUTE_PLANNER` / `AI_ROUTE_IMPLEMENTER` > preset > default. An implementer given as a bare tool name (e.g. `claude`) picks that tool's model for the planned difficulty.

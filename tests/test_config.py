@@ -108,7 +108,7 @@ class TestConfigLoadingAndMerging(unittest.TestCase):
                     ["claude", "sonnet"],
                 ],
                 "team_x": [
-                    ["agy", "gemini-3.8-flash-medium"],
+                    ["agy", "gemini-4-hydrogen-medium"],
                     ["claude", "opus"],
                 ],
             }
@@ -117,7 +117,7 @@ class TestConfigLoadingAndMerging(unittest.TestCase):
         self.assertEqual(cfg.presets["fast"], [("claude", "sonnet")])
         self.assertEqual(
             cfg.presets["team_x"],
-            [("agy", "gemini-3.8-flash-medium"), ("claude", "opus")],
+            [("agy", "gemini-4-hydrogen-medium"), ("claude", "opus")],
         )
 
     def test_allowed_models_subscription_declaration(self) -> None:
@@ -246,7 +246,7 @@ router_timeout = 120.0
         with tempfile.NamedTemporaryFile("w", suffix=".toml") as tf:
             tf.write("""
 allowed_models = [
-    "agy:gemini-3.8-flash-medium",
+    "agy:gemini-4-hydrogen-medium",
 ]
 """)
             tf.flush()
@@ -285,17 +285,17 @@ allowed_models = [
     def test_parse_model_specs_resolves_custom_preset(self) -> None:
         cfg = load_config_from_dict({
             "presets": {
-                "custom_duo": [["claude", "sonnet"], ["agy", "gemini-3.8-flash-medium"]],
+                "custom_duo": [["claude", "sonnet"], ["agy", "gemini-4-hydrogen-medium"]],
             }
         })
         specs = utils.parse_model_specs("", "custom_duo", presets=cfg.presets)
-        self.assertEqual(specs, [("claude", "sonnet"), ("agy", "gemini-3.8-flash-medium")])
+        self.assertEqual(specs, [("claude", "sonnet"), ("agy", "gemini-4-hydrogen-medium")])
 
         # Active config integration
         set_active_config(cfg)
         try:
             specs_active = utils.parse_model_specs("", "custom_duo")
-            self.assertEqual(specs_active, [("claude", "sonnet"), ("agy", "gemini-3.8-flash-medium")])
+            self.assertEqual(specs_active, [("claude", "sonnet"), ("agy", "gemini-4-hydrogen-medium")])
         finally:
             set_active_config(load_config_from_dict({}))
 

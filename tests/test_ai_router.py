@@ -19,7 +19,7 @@ from ai_router.commands import multi, run, stats
 class TestConfig(unittest.TestCase):
     def test_agy_models_updated_to_two_tiers(self) -> None:
         agy_models = {c["model"] for c in config.CANDIDATES if c["tool"] == "agy"}
-        self.assertEqual(agy_models, {"gemini-3.8-flash-medium", "gemini-4-neon-high"})
+        self.assertEqual(agy_models, {"gemini-4-hydrogen-medium", "gemini-4-neon-high"})
 
     def test_presets_reference_supported_tools(self) -> None:
         for preset_name, pairs in config.MODEL_PRESETS.items():
@@ -91,9 +91,9 @@ class TestDispatch(unittest.TestCase):
         self.assertIn("claude --model opus -p", cmd_claude_h)
 
         cmd_agy_i = dispatch.build_agent_shell_cmd(
-            "agy", "gemini-3.8-flash-medium", pf, "interactive", agy_paste_fallback=False
+            "agy", "gemini-4-hydrogen-medium", pf, "interactive", agy_paste_fallback=False
         )
-        self.assertIn("_acp-session --tool agy --model gemini-3.8-flash-medium --mode interactive --acp-mode auto", cmd_agy_i)
+        self.assertIn("_acp-session --tool agy --model gemini-4-hydrogen-medium --mode interactive --acp-mode auto", cmd_agy_i)
 
         cmd_agy_h = dispatch.build_agent_shell_cmd("agy", "gemini-4-neon-high", pf, "headless")
         self.assertIn("_acp-session --tool agy --model gemini-4-neon-high --mode headless --acp-mode auto", cmd_agy_h)
@@ -160,13 +160,13 @@ class TestCLIAndStats(unittest.TestCase):
     def test_run_dry_run_manual_model(self) -> None:
         parser = cli.build_parser()
         args = parser.parse_args(
-            ["run", "--dry-run", "--tool", "agy", "--model", "gemini-3.8-flash-medium", "Fix bug"]
+            ["run", "--dry-run", "--tool", "agy", "--model", "gemini-4-hydrogen-medium", "Fix bug"]
         )
         buf = io.StringIO()
         with redirect_stdout(buf):
             run.cmd_run(args)
         out = buf.getvalue()
-        self.assertIn("Selected   : agy (gemini-3.8-flash-medium)", out)
+        self.assertIn("Selected   : agy (gemini-4-hydrogen-medium)", out)
         self.assertIn("[Dry Run] Refined Prompt:", out)
 
     def test_run_rejects_partial_tool_or_model(self) -> None:
@@ -186,7 +186,7 @@ class TestCLIAndStats(unittest.TestCase):
                     "session_id": "sess0001",
                     "repo": "demo-repo",
                     "tool": "agy",
-                    "model": "gemini-3.8-flash-medium",
+                    "model": "gemini-4-hydrogen-medium",
                     "difficulty": "medium",
                     "router_latency_ms": 420,
                     "is_fallback": False,
@@ -201,7 +201,7 @@ class TestCLIAndStats(unittest.TestCase):
                     "session_id": "sess0001",
                     "repo": "demo-repo",
                     "from_tool": "agy",
-                    "from_model": "gemini-3.8-flash-medium",
+                    "from_model": "gemini-4-hydrogen-medium",
                     "tool": "claude",
                     "model": "opus",
                 },
@@ -217,7 +217,7 @@ class TestCLIAndStats(unittest.TestCase):
             out = buf.getvalue()
             self.assertIn("Total routed tasks : 1", out)
             self.assertIn("Total handoffs     : 1", out)
-            self.assertIn("agy (gemini-3.8-flash-medium) -> claude (opus)", out)
+            self.assertIn("agy (gemini-4-hydrogen-medium) -> claude (opus)", out)
 
     def test_compare_missing_log_exits(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

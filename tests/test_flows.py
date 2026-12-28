@@ -448,7 +448,7 @@ class TestReviewThenImplement(_FlowHarness):
     def _review(self, extra: list[str], outputs: list[tuple[int, str]]) -> tuple[str, BaseException | None]:
         target = self.repo / "code.py"
         target.write_text("print('x')\n", encoding="utf-8")
-        argv = ["review", "-f", str(target), "--models", "claude:sonnet,agy:gemini-3.8-flash-medium",
+        argv = ["review", "-f", str(target), "--models", "claude:sonnet,agy:gemini-4-hydrogen-medium",
                 "-o", str(self.tmp / "r.md"), *extra]
         return self.run_cli(argv, outputs)
 

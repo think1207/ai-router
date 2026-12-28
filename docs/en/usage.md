@@ -72,7 +72,7 @@ ai-route --effort xhigh -w "Debug subtle concurrency deadlock"
 
 # Skip routing and force a specific tool, model, and effort
 ai-route --tool claude --model opus --effort max -w "Redesign storage architecture"
-ai-route --tool copilot --model gpt-5.6-sol --effort high "Apply PR review feedback"
+ai-route --tool copilot --model gpt-6.2-sol --effort high "Apply PR review feedback"
 ```
 
 ### Two-Stage Flow (`-p` / `--plan` / `--two-stage`)
@@ -88,7 +88,7 @@ ai-route -p --plan-preset cheap --auto "Add CSV export"
 
 # Explicit planner/implementer (a bare tool name picks its model by planned difficulty)
 ai-route -p --planner claude:opus --implementer agy -w "Split monolith module"
-ai-route -p --planner agy:gemini-4-neon-high --implementer copilot:gpt-5.6-sol "Refactor handler"
+ai-route -p --planner agy:gemini-4-neon-high --implementer copilot:gpt-6.2-sol "Refactor handler"
 ```
 
 ---
@@ -209,7 +209,7 @@ ai-route review --staged --preset strong --roles --synthesize
 ai-route review --base main --focus "race conditions and memory safety" --synthesize -o review.md
 
 # Interactive tiled tmux panes with explicit models
-ai-route review -f src/api.py --models "claude:sonnet,copilot:gpt-5.6-sol" --mode interactive
+ai-route review -f src/api.py --models "claude:sonnet,copilot:gpt-6.2-sol" --mode interactive
 
 # Turn the synthesized review directly into an implementation plan (implies --synthesize)
 ai-route review --then-implement
@@ -223,7 +223,7 @@ ai-route review --then-implement=claude:sonnet --impl-mode headless --wait
 ```bash
 # 1. Launch multiple models in isolated worktrees from a shared base commit (requires tmux)
 ai-route multi --preset strong -f src/scheduler.py "Optimize scheduler throughput"
-ai-route multi --models "claude:opus,agy:gemini-4-neon-high,codex:gpt-6.1-sol" "Fix race condition"
+ai-route multi --models "claude:opus,agy:gemini-4-neon-high,codex:gpt-6.2-sol" "Fix race condition"
 
 # 2. Compare commits, diff stats, and test outcomes side by side
 ai-route compare --test-cmd "pytest -q"

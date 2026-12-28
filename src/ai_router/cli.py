@@ -397,7 +397,7 @@ def build_parser(config: AppConfig | None = None) -> argparse.ArgumentParser:
     p_rev.add_argument(
         "--models",
         default="",
-        help="Comma-separated 'tool:model' specs (e.g. 'claude:sonnet,agy:gemini-3.8-flash-medium')",
+        help="Comma-separated 'tool:model' specs (e.g. 'claude:sonnet,agy:gemini-4-hydrogen-medium')",
     )
     p_rev.add_argument(
         "--roles",

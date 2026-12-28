@@ -50,7 +50,7 @@ FAKE_ACP_SERVER_SCRIPT = textwrap.dedent(
                         "availableModels": [
                             {"modelId": "gemini-4-neon-high"},
                             {"modelId": "gemini-4-neon-xhigh"},
-                            {"modelId": "gemini-3.8-flash-medium"},
+                            {"modelId": "gemini-4-hydrogen-medium"},
                         ]
                     },
                     "modes": {
@@ -181,7 +181,7 @@ class TestAgyACPMode(unittest.TestCase):
     def test_acp_headless_read_only_uses_plan_mode_and_rejects_permissions(self) -> None:
         rc, output, _ = acp.run_acp_headless_once(
             self.fake_cmd,
-            "gemini-3.8-flash-medium",
+            "gemini-4-hydrogen-medium",
             "Review code",
             self.tmp,
             acp_mode="auto",
@@ -234,29 +234,29 @@ class TestAgyACPMode(unittest.TestCase):
 class TestCopilotAndCodexAdapters(unittest.TestCase):
     def test_copilot_shell_and_headless_commands(self) -> None:
         pf = Path("/tmp/p.md")
-        cmd_i = dispatch.build_agent_shell_cmd("copilot", "gpt-5.6-sol", pf, "interactive", effort="high")
-        self.assertIn("copilot --model gpt-5.6-sol --reasoning-effort high -i", cmd_i)
+        cmd_i = dispatch.build_agent_shell_cmd("copilot", "gpt-6.2-sol", pf, "interactive", effort="high")
+        self.assertIn("copilot --model gpt-6.2-sol --reasoning-effort high -i", cmd_i)
 
-        cmd_h = dispatch.build_agent_shell_cmd("copilot", "gpt-5.6-sol", pf, "headless", effort="max")
-        self.assertIn("copilot --model gpt-5.6-sol --reasoning-effort max --allow-all-tools -s -p", cmd_h)
+        cmd_h = dispatch.build_agent_shell_cmd("copilot", "gpt-6.2-sol", pf, "headless", effort="max")
+        self.assertIn("copilot --model gpt-6.2-sol --reasoning-effort max --allow-all-tools -s -p", cmd_h)
 
-        argv = tools.build_tool_headless_argv("copilot", "gpt-5.6-sol", "Fix", effort="medium")
+        argv = tools.build_tool_headless_argv("copilot", "gpt-6.2-sol", "Fix", effort="medium")
         self.assertEqual(
             argv,
-            ["copilot", "--model", "gpt-5.6-sol", "--reasoning-effort", "medium", "--allow-all-tools", "-s", "-p", "Fix"],
+            ["copilot", "--model", "gpt-6.2-sol", "--reasoning-effort", "medium", "--allow-all-tools", "-s", "-p", "Fix"],
         )
 
     def test_codex_shell_and_headless_commands_with_effort_clamping(self) -> None:
         pf = Path("/tmp/p.md")
-        cmd_i = dispatch.build_agent_shell_cmd("codex", "gpt-6.1-sol", pf, "interactive", effort="high")
-        self.assertIn("codex -m gpt-6.1-sol -c model_reasoning_effort=high", cmd_i)
+        cmd_i = dispatch.build_agent_shell_cmd("codex", "gpt-6.2-sol", pf, "interactive", effort="high")
+        self.assertIn("codex -m gpt-6.2-sol -c model_reasoning_effort=high", cmd_i)
 
         # `max` is clamped to `xhigh` for codex
-        cmd_h = dispatch.build_agent_shell_cmd("codex", "gpt-6.1-sol", pf, "headless", effort="max")
-        self.assertIn("codex exec -m gpt-6.1-sol -c model_reasoning_effort=xhigh", cmd_h)
+        cmd_h = dispatch.build_agent_shell_cmd("codex", "gpt-6.2-sol", pf, "headless", effort="max")
+        self.assertIn("codex exec -m gpt-6.2-sol -c model_reasoning_effort=xhigh", cmd_h)
 
-        argv = tools.build_tool_headless_argv("codex", "gpt-6.1-sol", "Refactor", effort="max")
-        self.assertEqual(argv, ["codex", "exec", "-m", "gpt-6.1-sol", "-c", "model_reasoning_effort=xhigh", "Refactor"])
+        argv = tools.build_tool_headless_argv("codex", "gpt-6.2-sol", "Refactor", effort="max")
+        self.assertEqual(argv, ["codex", "exec", "-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=xhigh", "Refactor"])
 
 
 # ---------------------------------------------------------------------------
@@ -290,7 +290,7 @@ class TestUsabilityFeaturesAG(unittest.TestCase):
                         "difficulty": "medium",
                         "effort": "medium",
                         "tool": "copilot",
-                        "model": "gpt-5.6-sol",
+                        "model": "gpt-6.2-sol",
                         "branch_slug": "cop-task",
                         "reason": "copilot installed",
                         "refined_prompt": "Do it",

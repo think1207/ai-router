@@ -38,7 +38,7 @@ DEFAULT_CANDIDATES: list[dict[str, str]] = [
     },
     {
         "tool": "agy",
-        "model": "gemini-3.8-flash-medium",
+        "model": "gemini-4-hydrogen-medium",
         "difficulty": "medium",
         "description": "中規模な実装、複数ファイルにまたがる調査・リファクタリング、解決方針の比較検討",
     },
@@ -50,7 +50,7 @@ DEFAULT_CANDIDATES: list[dict[str, str]] = [
     },
     {
         "tool": "copilot",
-        "model": "gpt-5.6-sol",
+        "model": "gpt-6.2-sol",
         "difficulty": "medium",
         "description": "中規模な実装、コード修正、GitHub連携開発（GitHub Copilot CLI）",
     },
@@ -68,7 +68,7 @@ DEFAULT_CANDIDATES: list[dict[str, str]] = [
     },
     {
         "tool": "codex",
-        "model": "gpt-6.1-sol",
+        "model": "gpt-6.2-sol",
         "difficulty": "high",
         "description": "高難度の設計・大規模実装・自律的なデバッグ（OpenAI Codex CLI）",
     },
@@ -77,10 +77,10 @@ DEFAULT_CANDIDATES: list[dict[str, str]] = [
 DEFAULT_MODEL_PRESETS: dict[str, list[tuple[str, str]]] = {
     "fast": [
         ("opencode", "opencode-go/deepseek-v4.1-flash"),
-        ("agy", "gemini-3.8-flash-medium"),
+        ("agy", "gemini-4-hydrogen-medium"),
     ],
     "balanced": [
-        ("agy", "gemini-3.8-flash-medium"),
+        ("agy", "gemini-4-hydrogen-medium"),
         ("claude", "sonnet"),
     ],
     "strong": [
@@ -157,7 +157,7 @@ STAGE_DEFAULTS: dict[str, str] = {
 STAGE_PRESETS: dict[str, dict[str, str]] = {
     "claude": {"planner": "claude:opus", "implementer": "claude:sonnet"},
     "cheap": {"planner": "claude:sonnet", "implementer": "opencode:opencode-go/deepseek-v4.1-flash"},
-    "gemini": {"planner": "agy:gemini-4-neon-high", "implementer": "agy:gemini-3.8-flash-medium"},
+    "gemini": {"planner": "agy:gemini-4-neon-high", "implementer": "agy:gemini-4-hydrogen-medium"},
 }
 
 PLANNER_ENV = "AI_ROUTE_PLANNER"

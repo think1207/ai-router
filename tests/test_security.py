@@ -74,11 +74,11 @@ def test_copilot_permission_flag_rejects_injection(payload: str) -> None:
 
     with pytest.raises(ValueError):
         build_tool_shell_invocation(
-            "copilot", "gpt-5.6-sol", "'/tmp/p.md'", "headless", copilot_permission_flag=payload
+            "copilot", "gpt-6.2-sol", "'/tmp/p.md'", "headless", copilot_permission_flag=payload
         )
 
     with pytest.raises(ValueError):
-        build_tool_headless_argv("copilot", "gpt-5.6-sol", "hi", copilot_permission_flag=payload)
+        build_tool_headless_argv("copilot", "gpt-6.2-sol", "hi", copilot_permission_flag=payload)
 
 
 def test_config_rejects_malicious_copilot_permission_flag(monkeypatch: pytest.MonkeyPatch) -> None:
